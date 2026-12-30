@@ -52,8 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (portalBarFill) portalBarFill.style.width = `${pct}%`;
 
         if (portalStatus) {
-          if (pct < 32) portalStatus.textContent = 'MENGINISIALISASI PORTAL...';
-          else if (pct < 64) portalStatus.textContent = 'MEMINDAI DATA GEOFISIKA...';
+          if (pct < 32) portalStatus.textContent = 'MENGINISIALISASI DUNIA 3D...';
+          else if (pct < 64) portalStatus.textContent = 'MEMBANGUN PERMUKAAN GEOFISIKA...';
           else if (pct < 92) portalStatus.textContent = 'MENYUSUN RUANG VISUAL...';
           else portalStatus.textContent = 'MEMASUKI PORTOFOLIO...';
         }
@@ -315,10 +315,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    let currentId = '';
+    let currentId = 'hero';
     const offset = scrollY + window.innerHeight * 0.35;
     for (const sec of sections) {
-      if (sec.offsetTop <= offset) currentId = sec.id;
+      const top = sec.getBoundingClientRect().top + scrollY;
+      if (top <= offset) currentId = sec.id;
     }
 
     navLinks.forEach((link) => {
@@ -994,7 +995,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </ul>
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
           <a href="https://labmetamorf25.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn--lime btn--sm">
-            Buka Aplikasi Live
+            Live Demo
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7M7 7h10v10"/>
             </svg>
